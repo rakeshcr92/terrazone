@@ -275,3 +275,28 @@ body,
   font-weight: 600;
   letter-spacing: 0.025em;
 }
+
+
+/* --- Marketing page layouts (mockup redesign) --- */
+@media (max-width: 980px) {
+  .gz-hero {
+    grid-template-columns: 1fr !important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+  .gz-split,
+  .gz-data-head {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+}
+
+/* Interactive demo: show exactly one of the two panels. The previous build
+   referenced .gz-desktop-only / .gz-mobile-only, which were never defined, so
+   mobile rendered the WebGL demo AND its fallback. */
+.gz-demo-mobile { display: none; }
+@media (max-width: 900px) {
+  .gz-demo-desktop { display: none; }
+  .gz-demo-mobile { display: block; }
+  .gz-demo-grid { grid-template-columns: 1fr !important; }
+}
